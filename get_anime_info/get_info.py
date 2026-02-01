@@ -152,9 +152,9 @@ def build_char_lists(media: dict) -> tuple[list[str], list[str]]:
 
         if native:
             temp_native = native_seiyuu or full_seiyuu
-            ass_list.append(f"{nativeCH:\u3000<18} {temp_native}")
+            ass_list.append(f"{nativeCH!s:\u3000<18} {temp_native}")
         else:
-            ass_list.append(f"{fullCH:<25} {full_seiyuu}")
+            ass_list.append(f"{fullCH!s:<25} {full_seiyuu}")
 
     return ass_list, url_list
 
