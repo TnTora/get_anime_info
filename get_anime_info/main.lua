@@ -2,7 +2,7 @@ local utils = require 'mp.utils'
 local script_path = utils.join_path(mp.get_script_directory(), "get_info.py")
 local new_ipc_server = "/tmp/mpvsocket"
 local custom_python_cmd
-local visible = false
+local running = false
 local script_run
 
 if package.config:sub(1,1) == '/' then
@@ -39,8 +39,6 @@ local function print_show_info(native)
         new_ipc_server = old_ipc_server
     end
 
-    visible = true
-
     local arguments
 
     if bin_path then
@@ -69,19 +67,25 @@ local function print_show_info(native)
     },
     function(res, val, err)
         mp.set_property("input-ipc-server", old_ipc_server)
-        visible = false
+        running = false
     end
     )
 end
 
-mp.add_key_binding("Ctrl+F6", "cast_info_full", function()   
-    if not visible then
-        print_show_info()
+mp.add_key_binding("Ctrl+F6", "cast_info_full", function()
+    if running then
+      mp.abort_async_command(script_run)
     end
-end, {repeatable=true})
+    running = true
+    print_show_info()
 
-mp.add_key_binding("Ctrl+F7", "cast_info_native", function()   
-    if not visible then    
-        print_show_info(true)
+end, {repeatable=false})
+
+mp.add_key_binding("Ctrl+F7", "cast_info_native", function()  
+    if running then
+      mp.abort_async_command(script_run)
     end
-end, {repeatable=true})
+    running = true 
+    print_show_info(true)
+
+end, {repeatable=false})
