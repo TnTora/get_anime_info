@@ -18,6 +18,10 @@ This mpv script uses the Anilist API to retrieve information about the anime bei
 
 
 
+https://github.com/user-attachments/assets/c977dbfd-129e-4695-b5c0-3668b4e11251
+
+
+
 ## Installation
 
 Locate your mpv config folder. It is typically found at `~/.config/mpv/` on Linux/MacOS and `C:\users\USERNAME\AppData\Roaming\mpv\` on Windows.  [Files section](https://mpv.io/manual/master/#files) in mpv's manual for more info. I will refer to the path of this folder as `<mpv config directory>` for the rest of this file.
