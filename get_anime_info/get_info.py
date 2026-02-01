@@ -18,9 +18,9 @@ SOCKET = args.socket
 
 mpv = MPV(start_mpv=False, ipc_socket=SOCKET)
 
-# ------- Get script directory -----------------------------
+# ------- Get script-opts directory -----------------------------
 
-directory = Path(mpv.expand_path("~~/script-opts/SyncReaction"))
+directory = Path(mpv.expand_path("~~/script-opts/get_anime_info"))
 
 if not directory.is_dir():
     directory.mkdir(parents=True)
