@@ -1,0 +1,3 @@
+aniparse==1.2.2
+python-mpv-jsonipc @ git+https://github.com/TnTora/python-mpv-jsonipc@get-input
+requests==2.32.5

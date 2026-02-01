@@ -16,10 +16,16 @@ args = parser.parse_args()
 native = args.native
 SOCKET = args.socket
 
-# Get directory of current file
-directory = Path(__file__).parent
 mpv = MPV(start_mpv=False, ipc_socket=SOCKET)
 
+# ------- Get script directory -----------------------------
+
+directory = Path(mpv.expand_path("~~/script-opts/SyncReaction"))
+
+if not directory.is_dir():
+    directory.mkdir(parents=True)
+
+# ----------------------------------------------------------
 
 class SharedContext:
     scroll: ScrollList
