@@ -3,7 +3,7 @@ name = "get-anime-info"
 version = "0.1.0"
 description = "Get anime info from mpv player"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 dependencies = [
     "aniparse>=1.2.2",
     "python-mpv-jsonipc",
